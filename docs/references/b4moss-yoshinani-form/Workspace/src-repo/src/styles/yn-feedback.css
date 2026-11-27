@@ -1,0 +1,87 @@
+@layer yn.components {
+  yn-text-field > [data-yn-feedback],
+  yn-textarea-field > [data-yn-feedback] {
+    display: inline-flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: var(--yn-space-2);
+    min-height: 1.1rem;
+    font-size: 0.75rem;
+    color: var(--yn-color-muted);
+  }
+
+  yn-text-field [data-yn-counter],
+  yn-textarea-field [data-yn-counter] {
+    min-width: var(--yn-counter-min-width);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  yn-textarea-field > [data-yn-progress] {
+    height: var(--yn-progress-height);
+    border-radius: var(--yn-radius);
+    background: var(--yn-color-border-strong);
+    overflow: hidden;
+    margin-block: calc(var(--yn-progress-gap) - var(--yn-space-1));
+  }
+
+  yn-textarea-field > [data-yn-progress][hidden] {
+    display: none;
+  }
+
+  yn-textarea-field [data-yn-progress-bar] {
+    height: 100%;
+    width: 0%;
+    background: var(--yn-color-accent);
+    transition: width 120ms ease-out;
+  }
+
+  [data-yn-counter][data-yn-counter-invalid] {
+    color: var(--yn-color-danger);
+    font-weight: 600;
+  }
+
+  [data-yn-validity] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--yn-validity-size);
+    height: var(--yn-validity-size);
+    flex-shrink: 0;
+  }
+
+  [data-yn-validity] svg {
+    display: block;
+    width: var(--yn-validity-size);
+    height: var(--yn-validity-size);
+  }
+
+  /* Keep icon slot width in text fields even before first reveal. */
+  yn-text-field [data-yn-validity][hidden],
+  yn-textarea-field [data-yn-validity][hidden] {
+    display: inline-flex;
+    visibility: hidden;
+  }
+
+  [data-yn-counter][hidden] {
+    display: none;
+  }
+
+  /* Fieldset legend should not reserve empty icon width. */
+  yn-fieldset legend [data-yn-validity][hidden] {
+    display: none;
+  }
+
+  [data-yn-validity][data-yn-validity-state='valid'] {
+    color: var(--yn-color-accent);
+  }
+
+  [data-yn-validity][data-yn-validity-state='invalid'] {
+    color: var(--yn-color-danger);
+  }
+
+  yn-fieldset legend [data-yn-validity] {
+    margin-left: var(--yn-space-2);
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,36 @@
+@layer yn.components {
+  yn-fieldset {
+    display: block;
+  }
+
+  yn-fieldset fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    display: grid;
+    gap: var(--yn-space-3);
+  }
+
+  yn-fieldset legend {
+    font-weight: 700;
+    margin-bottom: var(--yn-space-2);
+    padding: 0;
+  }
+
+  yn-fieldset [data-yn-fieldset-grid] {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--yn-space-3);
+  }
+
+  @media (min-width: 640px) {
+    yn-fieldset [data-yn-fieldset-grid] {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    yn-fieldset [data-yn-fieldset-grid] > [data-yn-full] {
+      grid-column: 1 / -1;
+    }
+  }
+}

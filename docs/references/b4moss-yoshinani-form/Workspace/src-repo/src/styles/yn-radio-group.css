@@ -1,0 +1,18 @@
+@layer yn.components {
+  [data-yn-radio-group] {
+    display: grid;
+    gap: var(--yn-space-2);
+  }
+
+  [data-yn-radio-legend] {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  [data-yn-radio-options] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--yn-space-2);
+    align-items: stretch;
+  }
+}

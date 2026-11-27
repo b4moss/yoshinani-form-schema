@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@b4moss/yoshinani-form demo</title>
+    <link rel="stylesheet" href="/styles/index.css" />
+    <style>
+      body {
+        margin: 0;
+        background: var(--yn-color-bg);
+        color: var(--yn-color-text);
+        font-family: var(--yn-font-family);
+      }
+      .demo {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 24px 16px 64px;
+      }
+      .demo h1 {
+        font-size: 1.5rem;
+        margin: 0 0 8px;
+      }
+      .demo h2 {
+        margin: 2rem 0 0.75rem;
+        font-size: 1.15rem;
+      }
+      .demo > p,
+      .demo section > p {
+        color: var(--yn-color-muted);
+        margin: 0 0 16px;
+      }
+      .demo section + section {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--yn-color-border-strong);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="demo">
+      <h1>yoshinani-form</h1>
+      <p>
+        v0.5 デモ。カウンタとメッセージの横並び、角丸トークン、プログレス余白、choice 余白、SVG validity を確認できます。
+      </p>
+
+      <section>
+        <h2>入力フィードバック</h2>
+        <p>
+          `maxlength` があるとカウンタが表示されます。textarea はプログレスバーも出ます。フォーカスを外すと validity アイコンが出ます。
+        </p>
+
+        <yn-form method="post" action="#">
+          <yn-fieldset label="プロフィール">
+            <div data-yn-fieldset-grid>
+              <yn-text-field
+                name="nickname"
+                label="ニックネーム"
+                required
+                minlength="2"
+                maxlength="20"
+                data-yn-full
+              >
+                <p slot="assist">2〜20文字。カウンタと validity を確認してください</p>
+                <span slot="error" data-yn-when="valueMissing">ニックネームを入力してください</span>
+                <span slot="error" data-yn-when="tooShort">2文字以上で入力してください</span>
+              </yn-text-field>
+
+              <yn-text-field name="title" label="肩書き" maxlength="999" data-yn-full>
+                <p slot="assist">
+                  任意項目でもカウンタは表示されます。桁の大きい maxlength でも右列の幅が安定することを確認してください。
+                </p>
+              </yn-text-field>
+
+              <yn-textarea-field
+                name="bio"
+                label="自己紹介"
+                required
+                minlength="10"
+                maxlength="120"
+                rows="5"
+                data-yn-full
+              >
+                <p slot="assist">10〜120文字。プログレスバーはフィールド直下に表示されます</p>
+                <span slot="error" data-yn-when="valueMissing">自己紹介を入力してください</span>
+                <span slot="error" data-yn-when="tooShort">10文字以上で入力してください</span>
+              </yn-textarea-field>
+
+              <yn-text-field name="note" label="メモ（カウンタなし）" maxlength="30" no-counter data-yn-full>
+                <p slot="assist">`no-counter` 属性でカウンタを無効化できます</p>
+              </yn-text-field>
+            </div>
+          </yn-fieldset>
+
+          <yn-submit-button label="フィードバックを確認して送信"></yn-submit-button>
+        </yn-form>
+      </section>
+
+      <section>
+        <h2>手書き API（全体）</h2>
+
+        <yn-form method="post" action="#">
+          <yn-fieldset label="基本情報">
+            <div data-yn-fieldset-grid>
+              <yn-text-field name="name" label="氏名" required autocomplete="name" maxlength="40" data-yn-full>
+                <p slot="assist">本名を入力してください</p>
+                <span slot="error" data-yn-when="valueMissing">氏名を入力してください</span>
+              </yn-text-field>
+
+              <yn-text-field name="email" label="メール" type="email" required autocomplete="email">
+                <span slot="error" data-yn-when="valueMissing">メールを入力してください</span>
+                <span slot="error" data-yn-when="typeMismatch">メール形式が正しくありません</span>
+              </yn-text-field>
+
+              <yn-textarea-field
+                name="message"
+                label="メッセージ"
+                required
+                minlength="5"
+                maxlength="200"
+                data-yn-full
+              >
+                <p slot="assist">5文字以上で入力してください</p>
+                <span slot="error" data-yn-when="valueMissing">メッセージを入力してください</span>
+                <span slot="error" data-yn-when="tooShort">5文字以上で入力してください</span>
+              </yn-textarea-field>
+            </div>
+          </yn-fieldset>
+
+          <yn-fieldset data-yn-radio-group label="希望連絡方法">
+            <fieldset>
+              <legend data-yn-radio-legend>希望連絡方法</legend>
+              <div data-yn-radio-options>
+                <yn-smart-radio name="contact" value="email" label="メール" required></yn-smart-radio>
+                <yn-smart-radio name="contact" value="phone" label="電話"></yn-smart-radio>
+              </div>
+            </fieldset>
+          </yn-fieldset>
+          <yn-smart-checkbox
+            name="newsletter"
+            value="1"
+            label="お知らせを受け取る（左右 padding と gap を確認）"
+          ></yn-smart-checkbox>
+          <yn-smart-checkbox name="short" value="1" label="短い"></yn-smart-checkbox>
+
+          <yn-terms-panel aria-label="利用規約">
+            <div slot="content">
+              <p>
+                これはデモ用の利用規約テキストです。長い内容をスクロールできることを確認するためのダミー文章です。
+                利用者は規約を確認したうえで同意チェックを入れてください。
+              </p>
+            </div>
+          </yn-terms-panel>
+
+          <yn-terms-checkbox name="agreement" value="1" label="利用規約に同意する">
+            <span slot="error" data-yn-when="valueMissing">規約への同意が必要です</span>
+          </yn-terms-checkbox>
+
+          <yn-submit-button label="送信する"></yn-submit-button>
+        </yn-form>
+      </section>
+
+      <section>
+        <h2>Schema 生成 API</h2>
+        <p>JSON Schema + UI Schema から生成したフォームです。`maxLength` 付き項目でカウンタも出ます。</p>
+        <div id="schema-root"></div>
+      </section>
+    </main>
+    <script type="module" src="/demo/main.ts"></script>
+    <script type="module" src="/demo/schema-demo.ts"></script>
+  </body>
+</html>

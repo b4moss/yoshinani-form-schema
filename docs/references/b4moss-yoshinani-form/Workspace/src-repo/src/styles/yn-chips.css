@@ -1,0 +1,48 @@
+@layer yn.components {
+  /* Shared chip appearance on label / legend ::before */
+  yn-text-field label::before,
+  yn-textarea-field label::before,
+  yn-smart-checkbox [data-yn-label]::before,
+  yn-smart-radio [data-yn-label]::before,
+  yn-terms-checkbox [data-yn-label]::before,
+  [data-yn-radio-legend]::before {
+    display: inline-block;
+    margin-right: var(--yn-space-2);
+    padding: 0.1em 0.45em;
+    border-radius: var(--yn-radius-small);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.4;
+    vertical-align: 0.1em;
+  }
+
+  yn-text-field:has(input:required:not(:disabled)) label::before,
+  yn-textarea-field:has(textarea:required:not(:disabled)) label::before,
+  yn-smart-checkbox:has(input:required:not(:disabled)) [data-yn-label]::before,
+  yn-smart-radio:has(input:required:not(:disabled)) [data-yn-label]::before,
+  yn-terms-checkbox:has(input:required:not(:disabled)) [data-yn-label]::before,
+  [data-yn-radio-group]:has(input:required:not(:disabled)) [data-yn-radio-legend]::before {
+    content: '必須';
+    color: var(--yn-color-required-fg);
+    background: var(--yn-color-required-bg);
+  }
+
+  yn-text-field:not(:has(input:required)):has(input:enabled) label::before,
+  yn-textarea-field:not(:has(textarea:required)):has(textarea:enabled) label::before,
+  yn-smart-checkbox:not(:has(input:required)):has(input:enabled) [data-yn-label]::before,
+  yn-smart-radio:not(:has(input:required)):has(input:enabled) [data-yn-label]::before,
+  yn-terms-checkbox:not(:has(input:required)):has(input:enabled) [data-yn-label]::before,
+  [data-yn-radio-group]:not(:has(input:required)):has(input:enabled) [data-yn-radio-legend]::before {
+    content: '任意';
+    color: var(--yn-color-optional-fg);
+    background: var(--yn-color-optional-bg);
+  }
+
+  /* Group radios: suppress per-option chips; legend owns the chip. */
+  [data-yn-radio-group] yn-smart-radio [data-yn-label]::before {
+    content: none !important;
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

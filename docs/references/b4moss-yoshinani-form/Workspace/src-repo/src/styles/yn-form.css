@@ -1,0 +1,42 @@
+@layer yn.components {
+  yn-form form {
+    display: grid;
+    gap: var(--yn-space-4);
+    padding: var(--yn-space-5);
+    background: var(--yn-color-surface);
+    border: 1px solid var(--yn-color-border-strong);
+    border-radius: var(--yn-radius);
+    color: var(--yn-color-text);
+    font-family: var(--yn-font-family);
+  }
+
+  yn-form [data-yn-error-summary]:empty,
+  yn-form [slot='summary']:empty {
+    display: none;
+  }
+
+  yn-form [data-yn-error-summary-box] {
+    background: var(--yn-color-danger-bg);
+    border: 1px solid var(--yn-color-danger-border);
+    color: var(--yn-color-danger);
+    padding: var(--yn-space-3);
+    border-radius: var(--yn-radius);
+  }
+
+  yn-form [data-yn-error-summary-list] {
+    margin: var(--yn-space-2) 0 0;
+    padding-left: 1.2rem;
+  }
+
+  yn-form [data-yn-error-summary-link] {
+    all: unset;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  yn-form [data-yn-error-summary-link]:focus-visible {
+    outline: 2px solid var(--yn-color-accent);
+    outline-offset: 2px;
+  }
+}

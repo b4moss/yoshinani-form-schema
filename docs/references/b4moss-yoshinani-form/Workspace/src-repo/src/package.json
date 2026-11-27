@@ -1,0 +1,95 @@
+{
+  "name": "@b4moss/yoshinani-form",
+  "version": "0.5.0",
+  "description": "Reusable form Web Components with schema rendering and input feedback",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "b4moss",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/elements/*.js",
+    "./index.ts",
+    "./elements/*.ts"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./elements/yn-form": {
+      "types": "./dist/elements/yn-form.d.ts",
+      "import": "./dist/elements/yn-form.js"
+    },
+    "./elements/yn-text-field": {
+      "types": "./dist/elements/yn-text-field.d.ts",
+      "import": "./dist/elements/yn-text-field.js"
+    },
+    "./elements/yn-textarea-field": {
+      "types": "./dist/elements/yn-textarea-field.d.ts",
+      "import": "./dist/elements/yn-textarea-field.js"
+    },
+    "./elements/yn-smart-checkbox": {
+      "types": "./dist/elements/yn-smart-checkbox.d.ts",
+      "import": "./dist/elements/yn-smart-checkbox.js"
+    },
+    "./elements/yn-smart-radio": {
+      "types": "./dist/elements/yn-smart-radio.d.ts",
+      "import": "./dist/elements/yn-smart-radio.js"
+    },
+    "./elements/yn-terms-checkbox": {
+      "types": "./dist/elements/yn-terms-checkbox.d.ts",
+      "import": "./dist/elements/yn-terms-checkbox.js"
+    },
+    "./elements/yn-terms-panel": {
+      "types": "./dist/elements/yn-terms-panel.d.ts",
+      "import": "./dist/elements/yn-terms-panel.js"
+    },
+    "./elements/yn-submit-button": {
+      "types": "./dist/elements/yn-submit-button.d.ts",
+      "import": "./dist/elements/yn-submit-button.js"
+    },
+    "./elements/yn-fieldset": {
+      "types": "./dist/elements/yn-fieldset.d.ts",
+      "import": "./dist/elements/yn-fieldset.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "import": "./dist/schema/index.js"
+    },
+    "./styles.css": "./dist/styles/index.css",
+    "./styles/*": "./dist/styles/*"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc -p tsconfig.build.json && node ./scripts/copy-styles.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6006",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^8.6.18",
+    "@storybook/web-components-vite": "^8.6.18",
+    "@types/node": "^22.15.21",
+    "jsdom": "^26.1.0",
+    "lit": "^3.3.3",
+    "storybook": "^8.6.18",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

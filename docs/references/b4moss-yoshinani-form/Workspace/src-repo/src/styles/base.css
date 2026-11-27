@@ -1,0 +1,26 @@
+@layer yn.base {
+  yn-form,
+  yn-fieldset,
+  yn-text-field,
+  yn-textarea-field,
+  yn-smart-checkbox,
+  yn-smart-radio,
+  yn-terms-checkbox,
+  yn-terms-panel,
+  yn-submit-button {
+    box-sizing: border-box;
+  }
+
+  yn-form *,
+  yn-form *::before,
+  yn-form *::after,
+  yn-text-field *,
+  yn-textarea-field *,
+  yn-smart-checkbox *,
+  yn-smart-radio *,
+  yn-terms-checkbox *,
+  yn-terms-panel *,
+  yn-submit-button * {
+    box-sizing: border-box;
+  }
+}

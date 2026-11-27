@@ -1,0 +1,40 @@
+@layer yn.tokens {
+  :root {
+    color-scheme: light;
+    --yn-color-bg: #f6f3ee;
+    --yn-color-surface: #ffffff;
+    --yn-color-text: #222222;
+    --yn-color-muted: #555555;
+    --yn-color-border: #cccccc;
+    --yn-color-border-strong: #dddddd;
+    --yn-color-accent: #1f4b3f;
+    --yn-color-accent-hover: #16382f;
+    --yn-color-danger: #8a1f1a;
+    --yn-color-danger-bg: #fff1f0;
+    --yn-color-danger-border: #f5c2c0;
+    --yn-color-required-bg: #8a1f1a;
+    --yn-color-required-fg: #ffffff;
+    --yn-color-optional-bg: #e8e4dd;
+    --yn-color-optional-fg: #555555;
+    --yn-color-choice-border: #d0d0d0;
+    --yn-color-choice-hover: #f3f0ea;
+    --yn-color-choice-active: #e4efe9;
+    --yn-radius: 4px;
+    --yn-radius-small: 2px;
+    --yn-touch-min: 44px;
+    --yn-space-1: 4px;
+    --yn-space-2: 8px;
+    --yn-space-3: 12px;
+    --yn-space-4: 16px;
+    --yn-space-5: 20px;
+    --yn-progress-height: 8px;
+    --yn-progress-gap: 8px;
+    --yn-choice-padding-block: var(--yn-space-2);
+    --yn-choice-padding-inline: var(--yn-space-2);
+    --yn-choice-gap: 5px;
+    --yn-counter-min-width: 7ch;
+    --yn-validity-size: 1rem;
+    --yn-font-family: "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+    --yn-terms-max-height: 12rem;
+  }
+}

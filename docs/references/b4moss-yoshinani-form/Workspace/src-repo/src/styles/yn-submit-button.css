@@ -1,0 +1,53 @@
+@layer yn.components {
+  yn-submit-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--yn-space-2);
+  }
+
+  yn-submit-button button {
+    background: var(--yn-color-accent);
+    color: #fff;
+    border: 0;
+    border-radius: var(--yn-radius);
+    padding: 12px 24px;
+    font: inherit;
+    cursor: pointer;
+    min-width: 8rem;
+    min-height: var(--yn-touch-min);
+  }
+
+  yn-submit-button button:hover:not(:disabled) {
+    background: var(--yn-color-accent-hover);
+  }
+
+  yn-submit-button button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  yn-submit-button [data-yn-spinner] {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(31, 75, 63, 0.25);
+    border-top-color: var(--yn-color-accent);
+    border-radius: 50%;
+    animation: yn-spin 0.8s linear infinite;
+  }
+
+  yn-submit-button [data-yn-spinner][hidden],
+  yn-submit-button [data-yn-busy-label][hidden] {
+    display: none;
+  }
+
+  yn-submit-button [data-yn-busy-label] {
+    font-size: 0.9rem;
+    color: var(--yn-color-muted);
+  }
+
+  @keyframes yn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

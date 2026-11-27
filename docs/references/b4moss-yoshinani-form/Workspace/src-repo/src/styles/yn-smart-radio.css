@@ -1,0 +1,50 @@
+@layer yn.components {
+  yn-smart-radio {
+    display: inline-block;
+    vertical-align: top;
+    max-width: 100%;
+  }
+
+  yn-smart-radio label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--yn-choice-gap);
+    min-height: var(--yn-touch-min);
+    padding: var(--yn-choice-padding-block) var(--yn-choice-padding-inline);
+    border: 1px solid var(--yn-color-choice-border);
+    border-radius: var(--yn-radius);
+    background: var(--yn-color-surface);
+    cursor: pointer;
+  }
+
+  yn-smart-radio label:hover {
+    background: var(--yn-color-choice-hover);
+  }
+
+  yn-smart-radio:has(input:checked) label {
+    background: var(--yn-color-choice-active);
+    border-color: var(--yn-color-accent);
+  }
+
+  yn-smart-radio input[type='radio'] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15rem 0 0;
+    flex-shrink: 0;
+  }
+
+  yn-smart-radio [slot='error'] {
+    display: none;
+  }
+
+  yn-smart-radio [data-yn-error] {
+    margin: var(--yn-space-1) 0 0;
+    font-size: 0.85rem;
+    color: var(--yn-color-danger);
+  }
+
+  yn-smart-radio [data-yn-error]:empty,
+  yn-smart-radio [data-yn-error][hidden] {
+    display: none;
+  }
+}

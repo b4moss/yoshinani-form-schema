@@ -1,0 +1,54 @@
+@layer yn.components {
+  yn-terms-checkbox {
+    display: inline-block;
+    vertical-align: top;
+    max-width: 100%;
+  }
+
+  yn-terms-checkbox label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--yn-choice-gap);
+    min-height: var(--yn-touch-min);
+    padding: var(--yn-choice-padding-block) var(--yn-choice-padding-inline);
+    border: 1px solid var(--yn-color-choice-border);
+    border-radius: var(--yn-radius);
+    background: var(--yn-color-surface);
+    cursor: pointer;
+  }
+
+  yn-terms-checkbox label:hover {
+    background: var(--yn-color-choice-hover);
+  }
+
+  yn-terms-checkbox:has(input:checked) label {
+    background: var(--yn-color-choice-active);
+    border-color: var(--yn-color-accent);
+  }
+
+  yn-terms-checkbox input[type='checkbox'] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15rem 0 0;
+    flex-shrink: 0;
+  }
+
+  yn-terms-checkbox[data-yn-invalid] {
+    color: var(--yn-color-danger);
+  }
+
+  yn-terms-checkbox [slot='error'] {
+    display: none;
+  }
+
+  yn-terms-checkbox [data-yn-error] {
+    margin: var(--yn-space-1) 0 0;
+    font-size: 0.85rem;
+    color: var(--yn-color-danger);
+  }
+
+  yn-terms-checkbox [data-yn-error]:empty,
+  yn-terms-checkbox [data-yn-error][hidden] {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": [
+    "index.ts",
+    "elements/**/*.ts",
+    "validation/**/*.ts",
+    "schema/**/*.ts",
+    "ui-schema/**/*.ts",
+    "renderer/**/*.ts"
+  ],
+  "exclude": [
+    "**/*.test.ts",
+    "tests/**",
+    "demo/**",
+    "dist",
+    "coverage",
+    "node_modules"
+  ]
+}
