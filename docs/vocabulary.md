@@ -1,6 +1,7 @@
 # Yoshinani Form Schema — 語彙リファレンス
 
 > 人間向けの語彙仕様。決定ログは [`decisions.md`](./decisions.md)、構想メモは [`main.md`](./main.md)。
+> UI 部品パッケージは [`ui.md`](./ui.md)（語彙の解釈は含まない）。
 > 素の JSON Schema の書き方は [`json-schema-conventions.md`](./json-schema-conventions.md)。
 > エラー条件 ID の子集: [`error-condition-ids.md`](./error-condition-ids.md)。
 

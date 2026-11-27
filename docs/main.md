@@ -3,6 +3,7 @@
 > プロダクト構想のメモ。実装仕様・スキーマ仕様の確定稿ではない。
 > 仕様の読み方:
 > - 語彙リファレンス: [`vocabulary.md`](./vocabulary.md)
+> - UI パッケージ仕様: [`ui.md`](./ui.md)
 > - 素 Schema 推奨カタログ: [`json-schema-conventions.md`](./json-schema-conventions.md)
 > - エラー条件 ID 子集: [`error-condition-ids.md`](./error-condition-ids.md)
 > - pack 確認: [`pack-checklist.md`](./pack-checklist.md)
@@ -83,6 +84,7 @@
 
 - 一気に実装しなくてよい
 - schema にもバージョンを切る
+- UI 部品は `@b4moss/yoshinani-form-ui`（初回公開 `0.6.0`）。schema との version 関係は [`ui.md`](./ui.md) / [`decisions.md`](./decisions.md)
 
 ## 関連メモ（layout 方針・途中合意）
 

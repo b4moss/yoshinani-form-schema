@@ -2,6 +2,7 @@
 
 > 一問一答で確定した方針。実装仕様の詳細は後続で詰める。
 > - 機能一覧メモ: [`main.md`](./main.md)
+> - UI パッケージ仕様: [`ui.md`](./ui.md)
 > - 語彙リファレンス: [`vocabulary.md`](./vocabulary.md)
 > - 素 Schema 推奨カタログ: [`json-schema-conventions.md`](./json-schema-conventions.md)
 > - エラー条件 ID 子集: [`error-condition-ids.md`](./error-condition-ids.md)
@@ -11,8 +12,10 @@
 
 ## リポジトリ責務
 
-- **スキーマ語彙のみ**（`x-ys-*` の型・JSON Schema・ドキュメント）
-- ランタイムのフォーム生成・API 呼び出し・UI 描画は範囲外
+- モノレポ。公開パッケージは次の二系統（ディレクトリは `packages/` 配下）
+  - **`@b4moss/yoshinani-form-schema`** — スキーマ語彙（`x-ys-*` の型・JSON Schema・ドキュメント）
+  - **`@b4moss/yoshinani-form-ui`** — Web Components による presentational UI 部品（詳細: [`ui.md`](./ui.md)）
+- **フォームジェネレータ / ランタイム**（schema 解釈・API 呼び出し・フロー統合）は範囲外（将来パッケージまたは別レイヤ）
 
 ## JSON Schema
 
@@ -164,12 +167,49 @@ API 実装・プロバイダ選択はランタイム責務。
 - `x-ys-terms`
 - `x-ys-file` / `x-ys-array` / `x-ys-text-count` / `x-ys-disable-on-submit`
 
+## UI パッケージ（`@b4moss/yoshinani-form-ui`）
+
+詳細仕様: [`ui.md`](./ui.md)
+
+- 名称: **`@b4moss/yoshinani-form-ui`**（想定パス `packages/yoshinani-form-ui/`）
+- 実装: Web Components、**すべて Light DOM**
+- 責務: presentational 部品のみ。スキーマ解釈・フォーム生成は含まない
+- 初回公開 version: **`0.6.0`**
+- 初回コンポーネント:
+  - 1行フィールド
+  - テキストエリア
+  - ラジオボタン・チェックボックス
+  - 利用規約小窓
+  - ステップナビ
+- カスタム要素接頭辞: **`ys-`**
+- **スタイル（CSS）は npm 配布に含めない**。構造・a11y・スタイリングフック（class / `data-ys-*` 等）は仕様化する。デモ用 CSS はリポ内のみ可
+- 0.6.0 時点では **schema パッケージへの依存なし**。必要になったら `package.json` の依存でレンジを宣言する
+- 各コンポーネント詳細: [`docs/specs/ui/`](./specs/ui/)（例: [`inline-input.md`](./specs/ui/inline-input.md)）
+
+### `ys-inline-input`（確定済みの振る舞い）
+
+詳細: [`specs/ui/inline-input.md`](./specs/ui/inline-input.md)
+
+- エラー文言は DOM 常駐。表示切替の正は **`hidden`**（検証ロジックはホスト）
+- テキストカウンタは **`maxlength` があるときデフォルト表示**。`text-counter="false"` で強制非表示
+- 作者側の子要素投入口（旧 `slot=`）は見直し中
+- a11y 詳細はコンポーネント一式の最後にまとめて確定
+
+### UI と schema のバージョン関係
+
+- UI 初回公開時、schema に変更がなければ schema は **`0.5.2` のまま**
+- UI 初回公開までに schema を変える場合は、schema も **`0.6.0`** に揃える
+- **それ以降は各パッケージが独立して SemVer 発展**する（ロックステップしない）
+- 互換は `peerDependencies` / `dependencies` 等で調整する。数値が偶々揃うことはある
+
 ## 実装進め方
 
 - **docs 先行**
 - 既存スキャフォールド（camelCase・厚い layout 等）のコード再構築は次タスク
 - 決定に合わせて後から src / schemas / examples を作り直す
+- UI パッケージも docs（[`ui.md`](./ui.md) の各コンポーネント節）を埋めてから実装する
 
 ## 決定の記録場所
 
 - 本ファイル（`docs/decisions.md`）に残す
+- UI パッケージの継続仕様は [`ui.md`](./ui.md)
